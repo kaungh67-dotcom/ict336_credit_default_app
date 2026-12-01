@@ -1,0 +1,150 @@
+{
+  "model": "Random Forest (Setup B: PAY categorical, SEX included)",
+  "target": "default (1 = default next month)",
+  "features": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "best_params": {
+    "model__min_samples_leaf": 5,
+    "model__n_estimators": 100
+  },
+  "cv_f1_best": 0.5469,
+  "test_scores": {
+    "f1": 0.5318,
+    "precision": 0.5344,
+    "recall": 0.5291,
+    "roc_auc": 0.7734
+  },
+  "baseline_cv_f1": 0.2138890854951639,
+  "success_criterion": "test F1 >= 0.48 and >= 20% above baseline",
+  "threshold": 0.5,
+  "n_train": 23997,
+  "n_test": 6003,
+  "random_state": 42,
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  },
+  "data_source": "Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H. Licence: CC BY 4.0.",
+  "baseline_test_f1": 0.2168,
+  "relative_gain_vs_test_baseline_pct": 145.2,
+  "confusion_matrix_test": {
+    "TN": 4073,
+    "FP": 609,
+    "FN": 622,
+    "TP": 699
+  },
+  "top_3_drivers": [
+    {
+      "feature": "PAY_0",
+      "importance": 0.0832
+    },
+    {
+      "feature": "PAY_AMT1",
+      "importance": 0.0128
+    },
+    {
+      "feature": "BILL_AMT1",
+      "importance": 0.0125
+    }
+  ],
+  "fairness_sex": [
+    {
+      "group": "Female",
+      "n": 3578,
+      "defaulters": 737,
+      "recall": 0.518,
+      "fpr": 0.113,
+      "recall_gap_vs_best_pp": 2.449,
+      "fpr_gap_vs_lowest_pp": 0.0,
+      "flag_>5pp": false
+    },
+    {
+      "group": "Male",
+      "n": 2425,
+      "defaulters": 584,
+      "recall": 0.543,
+      "fpr": 0.156,
+      "recall_gap_vs_best_pp": 0.0,
+      "fpr_gap_vs_lowest_pp": 4.345,
+      "flag_>5pp": false
+    }
+  ],
+  "fairness_age": [
+    {
+      "group": "21-29",
+      "n": 1924,
+      "defaulters": 409,
+      "recall": 0.572,
+      "fpr": 0.153,
+      "recall_gap_vs_best_pp": 24.037,
+      "fpr_gap_vs_lowest_pp": 4.292,
+      "flag_>5pp": true
+    },
+    {
+      "group": "30-39",
+      "n": 2225,
+      "defaulters": 466,
+      "recall": 0.491,
+      "fpr": 0.117,
+      "recall_gap_vs_best_pp": 32.108,
+      "fpr_gap_vs_lowest_pp": 0.633,
+      "flag_>5pp": true
+    },
+    {
+      "group": "40-49",
+      "n": 1318,
+      "defaulters": 329,
+      "recall": 0.495,
+      "fpr": 0.11,
+      "recall_gap_vs_best_pp": 31.706,
+      "fpr_gap_vs_lowest_pp": 0.0,
+      "flag_>5pp": true
+    },
+    {
+      "group": "50-59",
+      "n": 473,
+      "defaulters": 101,
+      "recall": 0.594,
+      "fpr": 0.137,
+      "recall_gap_vs_best_pp": 21.844,
+      "fpr_gap_vs_lowest_pp": 2.688,
+      "flag_>5pp": true
+    },
+    {
+      "group": "60+",
+      "n": 63,
+      "defaulters": 16,
+      "recall": 0.812,
+      "fpr": 0.255,
+      "recall_gap_vs_best_pp": 0.0,
+      "fpr_gap_vs_lowest_pp": 14.511,
+      "flag_>5pp": true
+    }
+  ]
+}
